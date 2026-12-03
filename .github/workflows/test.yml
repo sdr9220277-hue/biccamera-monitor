@@ -14,7 +14,7 @@ jobs:
     steps:
       - name: Check BicCamera
         run: |
-          curl curl --http1.1 --connect-timeout 10 \ \
+          curl --http1.1 --connect-timeout 10 \
             --max-time 30 \
             --fail --silent --show-error \
             --output stock.html \
