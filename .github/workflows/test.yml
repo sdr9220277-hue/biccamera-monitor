@@ -1,0 +1,28 @@
+name: BicCamera Connection Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+
+    steps:
+      - name: Check BicCamera
+        run: |
+          curl --connect-timeout 10 \
+            --max-time 30 \
+            --fail --silent --show-error \
+            --output stock.html \
+            --write-out 'HTTP: %{http_code}\n' \
+            'https://www.biccamera.com/bc/tenpo/SfrBcToriokiList.jsp?GOODS_NO=6993675'
+
+          echo "Downloaded bytes:"
+          wc -c stock.html
+
+          echo "Stock keywords:"
+          grep -oE '在庫残少|在庫あり|在庫なし|展示品' stock.html | sort | uniq -c || true
